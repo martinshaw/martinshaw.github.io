@@ -87,36 +87,47 @@ const links = [
 
 <style>
   .header {
+    --header-wash: color-mix(in srgb, var(--fabric) 70%, transparent);
     position: sticky;
     top: 0;
     z-index: 20;
     border-bottom: 1px solid transparent;
-    background: rgba(10, 10, 10, 0.72);
-    backdrop-filter: blur(14px);
+    background-color: var(--fabric-deep);
+    background-image:
+      linear-gradient(var(--header-wash), var(--header-wash)),
+      url('/textures/classy-fabric.png');
+    background-repeat: repeat;
+    background-size: auto, 102px 102px;
+    backdrop-filter: blur(12px);
     transition:
       border-color 0.35s var(--ease),
-      background 0.35s var(--ease);
+      --header-wash 0.35s var(--ease),
+      background-color 0.35s var(--ease);
   }
 
   .header.is-scrolled {
-    border-bottom-color: var(--line);
-    background: rgba(10, 10, 10, 0.92);
+    --header-wash: color-mix(in srgb, var(--fabric) 88%, var(--fabric-deep));
+    border-bottom-color: color-mix(in srgb, var(--fabric-mid) 65%, transparent);
+    background-color: var(--fabric);
   }
 
   .header__progress {
     position: absolute;
     inset: auto 0 0;
     height: 1px;
-    background: var(--ink);
+    background: var(--ink-muted);
     transform: scaleX(0);
     transform-origin: left center;
-    opacity: 0.35;
+    opacity: 0.45;
     pointer-events: none;
-    transition: opacity 0.3s var(--ease);
+    transition:
+      opacity 0.3s var(--ease),
+      background 0.3s var(--ease);
   }
 
   .header.is-scrolled .header__progress {
-    opacity: 0.55;
+    background: var(--ink);
+    opacity: 0.7;
   }
 
   .header__inner {
@@ -137,7 +148,7 @@ const links = [
   .header__nav a {
     position: relative;
     padding: 0.55rem 0.7rem;
-    color: var(--ink-muted);
+    color: var(--ink-faint);
     font-size: 0.88rem;
     letter-spacing: 0.01em;
     text-decoration: none;
@@ -154,26 +165,36 @@ const links = [
     right: 0.7rem;
     bottom: 0.35rem;
     height: 1px;
-    background: currentColor;
+    background: var(--fabric-mid);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.3s var(--ease);
+    transition:
+      transform 0.3s var(--ease),
+      background 0.25s var(--ease);
   }
 
   .header__nav a:hover,
-  .header__nav a:focus-visible,
+  .header__nav a:focus-visible {
+    color: var(--ink-strong);
+  }
+
   .header__nav a.is-active {
     color: var(--ink);
   }
 
   .header__nav a:hover::after,
-  .header__nav a:focus-visible::after,
+  .header__nav a:focus-visible::after {
+    background: var(--ink-strong);
+    transform: scaleX(1);
+  }
+
   .header__nav a.is-active::after {
+    background: var(--ink-muted);
     transform: scaleX(1);
   }
 
   .header__nav a:focus-visible {
-    outline: 1px solid var(--ink-faint);
+    outline: 1px solid var(--fabric-mid);
     outline-offset: 2px;
   }
 
