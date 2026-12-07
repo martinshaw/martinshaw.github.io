@@ -1,0 +1,43 @@
+---
+import type { Project } from '../data/projects';
+import ProjectRow from './ProjectRow.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  intro?: string;
+  projects: Project[];
+}
+
+const { id, title, intro, projects } = Astro.props;
+---
+
+<section class="section shell" id={id}>
+  <header class="section__header reveal">
+    <h2 class="display section__title">{title}</h2>
+    {intro ? <p class="section__intro muted">{intro}</p> : null}
+  </header>
+  <div>
+    {projects.map((project) => <ProjectRow project={project} />)}
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: clamp(2.5rem, 7vh, 4.5rem);
+  }
+
+  .section__header {
+    margin-bottom: 1.5rem;
+  }
+
+  .section__title {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+  }
+
+  .section__intro {
+    margin: 0.65rem 0 0;
+    max-width: 36rem;
+  }
+</style>

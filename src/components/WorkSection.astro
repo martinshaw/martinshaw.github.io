@@ -1,0 +1,133 @@
+---
+import { education, employment } from '../data/employment';
+---
+
+<section class="section shell" id="work">
+  <header class="section__header reveal">
+    <h2 class="display section__title">Work</h2>
+    <p class="section__intro muted">
+      Employment history from my CV, with education below.
+    </p>
+  </header>
+  <div>
+    {
+      employment.map((role) => (
+        <article class="role reveal">
+          <div class="role__top">
+            <h3 class="role__org">{role.org}</h3>
+            <p class="role__period muted">{role.period}</p>
+          </div>
+          <p class="role__title muted">{role.title}</p>
+          <p class="role__summary">{role.summary}</p>
+          {role.highlights?.length ? (
+            <ul class="role__highlights muted">
+              {role.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          ) : null}
+        </article>
+      ))
+    }
+  </div>
+
+  <header class="section__header section__header--education reveal">
+    <h3 class="display section__subtitle">Education</h3>
+  </header>
+  <div>
+    {
+      education.map((item) => (
+        <article class="role reveal">
+          <div class="role__top">
+            <h4 class="role__org role__org--small">{item.title}</h4>
+            <p class="role__period muted">{item.period}</p>
+          </div>
+          <p class="role__summary muted">{item.detail}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: clamp(2.5rem, 7vh, 4.5rem);
+  }
+
+  .section__header {
+    margin-bottom: 1.5rem;
+  }
+
+  .section__header--education {
+    margin-top: 2.5rem;
+  }
+
+  .section__title {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+  }
+
+  .section__subtitle {
+    margin: 0;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+  }
+
+  .section__intro {
+    margin: 0.65rem 0 0;
+    max-width: 36rem;
+  }
+
+  .role {
+    padding-block: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .role:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .role__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+  }
+
+  .role__org {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .role__org--small {
+    font-size: 1.2rem;
+  }
+
+  .role__period,
+  .role__title {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .role__title {
+    margin-top: 0.2rem;
+  }
+
+  .role__summary {
+    margin: 0.45rem 0 0;
+    font-size: 0.98rem;
+  }
+
+  .role__highlights {
+    margin: 0.7rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.92rem;
+  }
+
+  .role__highlights li + li {
+    margin-top: 0.35rem;
+  }
+</style>
