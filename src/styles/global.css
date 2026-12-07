@@ -1,0 +1,109 @@
+@import './fonts.css';
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0a0a0a;
+  --ink: #ececec;
+  --ink-muted: #8f8f8f;
+  --ink-faint: #5a5a5a;
+  --line: rgba(255, 255, 255, 0.1);
+
+  --font-display: 'Perfectly Nineties', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', 'Segoe UI', sans-serif;
+
+  --space: clamp(1.25rem, 3vw, 2rem);
+  --max: 44rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.05rem;
+}
+
+[id] {
+  scroll-margin-top: 1.05rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: #fff;
+}
+
+::selection {
+  background: #fff;
+  color: #0a0a0a;
+}
+
+.shell {
+  width: min(100% - (var(--space) * 2), var(--max));
+  margin-inline: auto;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(0.6rem);
+  transition:
+    opacity 0.55s var(--ease),
+    transform 0.55s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .hero__title,
+  .hero__lede,
+  .hero__blurb,
+  .hero__actions {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

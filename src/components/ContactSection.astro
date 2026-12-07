@@ -1,0 +1,95 @@
+---
+import { profile } from '../data/projects';
+---
+
+<section class="section shell" id="contact">
+  <header class="section__header reveal">
+    <h2 class="display section__title">Contact</h2>
+    <p class="section__intro muted">
+      WhatsApp is usually the quickest way to reach me.
+    </p>
+  </header>
+  <ul class="contact reveal">
+    <li>
+      <span class="contact__label muted">Email</span>
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    </li>
+    <li>
+      <span class="contact__label muted">WhatsApp</span>
+      <a href={profile.whatsapp} rel="noopener noreferrer" target="_blank">{profile.phone}</a>
+    </li>
+    <li>
+      <span class="contact__label muted">Phone</span>
+      <a href={profile.phoneHref}>{profile.phone}</a>
+    </li>
+    <li>
+      <span class="contact__label muted">CV</span>
+      <span class="contact__links">
+        <a href={profile.cv} target="_blank" rel="noopener noreferrer">View</a>
+        <a href={profile.cv} download="Martin Shaw - Curriculum Vitae.pdf">Download</a>
+      </span>
+    </li>
+  </ul>
+</section>
+
+<style>
+  .section {
+    padding-block: clamp(2.5rem, 7vh, 4.5rem);
+  }
+
+  .section__header {
+    margin-bottom: 1.5rem;
+  }
+
+  .section__title {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+  }
+
+  .section__intro {
+    margin: 0.65rem 0 0;
+    max-width: 36rem;
+  }
+
+  .contact {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 0.75rem 1rem;
+    padding-block: 0.95rem;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+
+  .contact__label {
+    font-size: 0.92rem;
+  }
+
+  .contact a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .contact a:hover {
+    text-decoration: underline;
+  }
+
+  .contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.25rem;
+  }
+
+  @media (max-width: 480px) {
+    .contact li {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="project reveal">
+  <div class="project__top">
+    <h3 class="project__name">
+      <a href={project.url} rel="noopener noreferrer" target="_blank">{project.name}</a>
+    </h3>
+    <span class="project__lang muted">{project.language}</span>
+  </div>
+  <p class="project__tagline">{project.tagline}</p>
+  <p class="project__desc muted">{project.description}</p>
+  {
+    project.homepage ? (
+      <p class="project__demo">
+        <a href={project.homepage} rel="noopener noreferrer" target="_blank">
+          Demo
+        </a>
+      </p>
+    ) : null
+  }
+</article>
+
+<style>
+  .project {
+    padding-block: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .project:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+  }
+
+  .project__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .project__name a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .project__name a:hover {
+    text-decoration-color: var(--ink);
+  }
+
+  .project__lang {
+    font-size: 0.85rem;
+  }
+
+  .project__tagline {
+    margin: 0.35rem 0 0;
+  }
+
+  .project__desc {
+    margin: 0.4rem 0 0;
+    font-size: 0.95rem;
+  }
+
+  .project__demo {
+    margin: 0.55rem 0 0;
+    font-size: 0.9rem;
+  }
+
+  .project__demo a {
+    color: var(--ink-muted);
+  }
+
+  .project__demo a:hover {
+    color: var(--ink);
+  }
+</style>

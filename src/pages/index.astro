@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import ProjectSection from '../components/ProjectSection.astro';
+import WorkSection from '../components/WorkSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { archive, featured, recent, usable } from '../data/projects';
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <main>
+    <Hero />
+    <ProjectSection
+      id="featured"
+      title="Featured"
+      intro="Multi-tenancy and Coolify packaging for Laravel’s Go and Rust runtimes."
+      projects={featured}
+    />
+    <ProjectSection
+      id="recent"
+      title="Recent"
+      intro="Editor tools, CLIs and local-first apps. These were built with AI assistance, then steered by my taste through a lot of iteration."
+      projects={recent}
+    />
+    <WorkSection />
+    <ProjectSection
+      id="usable"
+      title="Complete Open-Source Packages & Projects"
+      intro="Complete projects you can install or run today."
+      projects={usable}
+    />
+    <ProjectSection
+      id="archive"
+      title="Archive"
+      intro="Incomplete experiments, toys and university assignments."
+      projects={archive}
+    />
+    <ContactSection />
+  </main>
+  <SiteFooter />
+</BaseLayout>
