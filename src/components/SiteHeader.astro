@@ -2,10 +2,10 @@
 import { profile } from '../data/projects';
 
 const links = [
-  { href: '#featured', label: 'Featured' },
   { href: '#recent', label: 'Recent' },
-  { href: '#work', label: 'Work' },
+  { href: '#ai-human', label: 'AI + Human' },
   { href: '#usable', label: 'Packages' },
+  { href: '#work', label: 'Work' },
   { href: '#contact', label: 'Contact' },
   { href: profile.cv, label: 'CV', external: true },
   { href: profile.github, label: 'GitHub', external: true },
@@ -185,10 +185,10 @@ const links = [
   }
 
   @media (max-width: 720px) {
-    .header__nav a[data-nav-section='featured'],
     .header__nav a[data-nav-section='recent'],
-    .header__nav a[data-nav-section='work'],
-    .header__nav a[data-nav-section='usable'] {
+    .header__nav a[data-nav-section='ai-human'],
+    .header__nav a[data-nav-section='usable'],
+    .header__nav a[data-nav-section='work'] {
       display: none;
     }
 

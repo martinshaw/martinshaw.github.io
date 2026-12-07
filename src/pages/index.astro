@@ -14,24 +14,24 @@ import { archive, featured, recent, usable } from '../data/projects';
   <main>
     <Hero />
     <ProjectSection
-      id="featured"
-      title="Featured"
-      intro="Multi-tenancy and Coolify packaging for Laravel’s Go and Rust runtimes."
+      id="recent"
+      title="Recent"
+      intro="Multi-tenancy and Coolify packaging for the Laravel Go and Rust frameworks."
       projects={featured}
     />
     <ProjectSection
-      id="recent"
-      title="Recent"
+      id="ai-human"
+      title="AI + Human"
       intro="Editor tools, CLIs and local-first apps. These were built with AI assistance, then steered by my taste through a lot of iteration."
       projects={recent}
     />
-    <WorkSection />
     <ProjectSection
       id="usable"
       title="Complete Open-Source Packages & Projects"
       intro="Complete projects you can install or run today."
       projects={usable}
     />
+    <WorkSection />
     <ProjectSection
       id="archive"
       title="Archive"
