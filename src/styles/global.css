@@ -17,7 +17,7 @@
   --line: rgba(161, 161, 162, 0.22);
 
   --font-display: 'Perfectly Nineties', Georgia, 'Times New Roman', serif;
-  --font-sans: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-sans: 'Source Sans Pro', 'Segoe UI', sans-serif;
 
   --space: clamp(1.25rem, 3vw, 2rem);
   --max: 44rem;
