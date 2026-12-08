@@ -5,26 +5,27 @@ Dark, minimal Astro site for [Martin Shaw](https://github.com/martinshaw)’s pu
 ## Stack
 
 - [Astro](https://astro.build) static site generation
+- [Bun](https://bun.sh) for install, scripts, and CI
 - Custom CSS (no UI framework)
 - GitHub Actions → GitHub Pages
 
 ## Local development
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Build:
 
 ```bash
-npm run build
-npm run preview
+bun run build
+bun run preview
 ```
 
 ## Deployment
 
-Pushes to `master` run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the Astro site and deploys the `dist/` artifact to GitHub Pages.
+Pushes to `master` run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the Astro site with Bun and deploys the `dist/` artifact to GitHub Pages.
 
 In the repo settings, set **Pages → Source** to **GitHub Actions** (not the classic branch / `docs` source).
 

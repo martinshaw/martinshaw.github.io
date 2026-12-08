@@ -1,8 +1,24 @@
 /*
-  Perfectly Nineties (self-hosted).
+  Self-hosted faces.
   font-display: optional avoids FOUT/FOIT flash: the face is used only if it
-  is ready in time (helped by the Regular preload in BaseLayout).
+  is ready in time (helped by the Regular preloads in BaseLayout).
 */
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  src: url('/fonts/source-sans-pro/SourceSansPro-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  src: url('/fonts/source-sans-pro/SourceSansPro-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: optional;
+}
 
 @font-face {
   font-family: 'Perfectly Nineties';

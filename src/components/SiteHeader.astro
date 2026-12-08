@@ -44,45 +44,64 @@ const links = [
   const navLinks = [
     ...document.querySelectorAll<HTMLAnchorElement>('[data-nav-section]'),
   ];
+  const sections = navLinks
+    .map((link) => document.getElementById(link.dataset.navSection || ''))
+    .filter((node): node is HTMLElement => Boolean(node));
 
-  const onScroll = () => {
-    if (!header || !progress) return;
-    const scrolled = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? Math.min(scrolled / max, 1) : 0;
-    progress.style.transform = `scaleX(${ratio})`;
-    header.classList.toggle('is-scrolled', scrolled > 12);
-  };
+  // Active line sits below the sticky header; sections activate once their
+  // top crosses this line. Extra offset keeps the hero clear of Recent.
+  const markerOffset = () => (header?.offsetHeight ?? 0) + 72;
 
-  const setActive = (id: string) => {
+  const setActive = (id: string | null) => {
     for (const link of navLinks) {
-      link.classList.toggle('is-active', link.dataset.navSection === id);
+      link.classList.toggle('is-active', Boolean(id) && link.dataset.navSection === id);
     }
   };
 
-  const observeSections = () => {
-    const sections = navLinks
-      .map((link) => document.getElementById(link.dataset.navSection || ''))
-      .filter((node): node is HTMLElement => Boolean(node));
+  const updateActiveFromScroll = () => {
+    if (!sections.length) return;
 
-    if (!sections.length || !('IntersectionObserver' in window)) return;
+    const marker = markerOffset();
+    const scrolled = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const nearBottom = max > 0 && scrolled >= max - 4;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) setActive(visible[0].target.id);
-      },
-      { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] },
-    );
+    if (nearBottom) {
+      setActive(sections[sections.length - 1].id);
+      return;
+    }
 
-    sections.forEach((section) => observer.observe(section));
+    // Still in the hero: nothing active until Recent has crossed the marker.
+    if (sections[0].getBoundingClientRect().top > marker) {
+      setActive(null);
+      return;
+    }
+
+    let current: string | null = sections[0].id;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= marker) {
+        current = section.id;
+      } else {
+        break;
+      }
+    }
+    setActive(current);
+  };
+
+  const onScroll = () => {
+    if (header && progress) {
+      const scrolled = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(scrolled / max, 1) : 0;
+      progress.style.transform = `scaleX(${ratio})`;
+      header.classList.toggle('is-scrolled', scrolled > 12);
+    }
+    updateActiveFromScroll();
   };
 
   onScroll();
-  observeSections();
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateActiveFromScroll);
 </script>
 
 <style>
