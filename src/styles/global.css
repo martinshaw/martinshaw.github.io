@@ -61,6 +61,7 @@ img {
 a {
   color: inherit;
   text-underline-offset: 0.18em;
+  user-select: none;
 }
 
 a:hover {

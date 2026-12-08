@@ -1,0 +1,64 @@
+---
+---
+
+<div class="physics-toys" data-physics-toys hidden aria-hidden="true"></div>
+
+<script>
+  const boot = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let booted = false;
+    const start = () => {
+      if (booted) return;
+      booted = true;
+      void import('../scripts/physics-toys').then((mod) => mod.initPhysicsToys());
+    };
+
+    window.addEventListener('pointerdown', start, { once: true, passive: true });
+    window.addEventListener('pointermove', start, { once: true, passive: true });
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => start(), { timeout: 2200 });
+    } else {
+      window.setTimeout(start, 1000);
+    }
+  };
+
+  boot();
+</script>
+
+<style>
+  .physics-toys {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .physics-toys[hidden] {
+    display: none !important;
+  }
+
+  .physics-toys canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  body > header,
+  body > main,
+  body > footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  body > header {
+    z-index: 20;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .physics-toys {
+      display: none !important;
+    }
+  }
+</style>
