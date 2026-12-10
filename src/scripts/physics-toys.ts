@@ -168,7 +168,9 @@ export function initPhysicsToys() {
     const height = window.innerHeight;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setSize(width, height, false);
+    renderer.setSize(width, height, true);
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
 
     const left = screenToPlayPlane(0, height * 0.5, new Vector3());
     const right = screenToPlayPlane(width, height * 0.5, new Vector3());
