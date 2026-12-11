@@ -4,14 +4,22 @@
 <footer class="footer">
   <div class="shell footer__inner">
     <p class="footer__note">Thank you for taking a look at my portfolio</p>
-    <img
-      class="footer__kamon"
-      src="/kamon.png"
-      alt=""
-      width="147"
-      height="150"
-      decoding="async"
-    />
+    <a
+      class="footer__kamon-link"
+      href="/Shaw Family Kamon.svg"
+      download="Shaw Family Kamon.svg"
+      aria-label="Download Shaw Family Kamon SVG"
+    >
+      <img
+        class="footer__kamon"
+        src="/kamon.png"
+        alt=""
+        width="147"
+        height="150"
+        decoding="async"
+        draggable="false"
+      />
+    </a>
   </div>
 </footer>
 
@@ -37,12 +45,26 @@
     letter-spacing: 0.02em;
   }
 
+  .footer__kamon-link {
+    margin-top: 1.35rem;
+    line-height: 0;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .footer__kamon-link:hover {
+    color: inherit;
+  }
+
   .footer__kamon {
     width: 4.75rem;
     height: auto;
-    margin-top: 1.35rem;
     opacity: 0.22;
-    pointer-events: none;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
   }
 </style>
