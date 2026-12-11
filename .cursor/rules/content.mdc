@@ -11,3 +11,12 @@ alwaysApply: false
 - Keep blurbs short; match existing tone (plain, specific, no marketing fluff)
 - New repos: add to the right list; do not duplicate across sections
 - URLs: GitHub `url`, optional `homepage` for demos
+
+## Keep markdown mirrors in sync
+
+When you add, remove, rename, or retagline anything in `featured` or `recent`:
+
+1. Update `public/index.md` — **Featured** and **Recent** lists (name, URL, tagline)
+2. Update `public/llms.txt` — matching **Featured projects** / **Recent projects** sections
+
+Same for employment/education edits that appear in `public/index.md`.

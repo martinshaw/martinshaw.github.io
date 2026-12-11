@@ -9,7 +9,7 @@ Tiny Astro 7 static site (Bun, custom CSS, GitHub Pages). Prefer reading specifi
 
 ## Where things live
 
-- Content: `src/data/projects.ts`, `src/data/employment.ts`
+- Content: `src/data/projects.ts`, `src/data/employment.ts` (keep `public/index.md` + `public/llms.txt` featured/recent in sync)
 - Page shell: `src/pages/index.astro` → components in `src/components/`
 - Layout / meta: `src/layouts/BaseLayout.astro`
 - Styles: `src/styles/global.css`, `src/styles/fonts.css`

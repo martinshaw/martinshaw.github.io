@@ -27,10 +27,18 @@ I build websites, apps and internal tools at Wealth at Work, and publish open so
 - BSc (Hons) Computer Science, Manchester Metropolitan University — AI and network security (2015 – 2018)
 - BTEC Level 3 Extended Diploma in IT — Triple Distinction (2013 – 2015)
 
-## Featured open source
+## Featured
 
 - [laravel-go-tenancy](https://github.com/martinshaw/laravel-go-tenancy) — Multi-tenancy for Laravel Go
 - [coolify-laravel-go](https://github.com/martinshaw/coolify-laravel-go) — Deploy Laravel for Go on Coolify
 - [coolify-laravel-rust](https://github.com/martinshaw/coolify-laravel-rust) — Deploy Laravel for Rust on Coolify
 
-See [llms.txt](./llms.txt) for a fuller curated project list.
+## Recent
+
+- [pull-request-mapper](https://github.com/martinshaw/pull-request-mapper) — Stacked PRs as a Mermaid chart
+- [stray](https://github.com/martinshaw/stray) — Broken import finder for JS/TS/Vue
+- [outline](https://github.com/martinshaw/outline) — Local-first day-by-day outline editor
+- [environment-manager](https://github.com/martinshaw/environment-manager) — Versioned .env files
+- [marchive-two](https://github.com/martinshaw/marchive-two) — Personal web and podcast archive
+
+See [llms.txt](./llms.txt) for usable projects and the fuller curated list.
