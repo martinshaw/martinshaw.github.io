@@ -1,0 +1,13 @@
+---
+description: Portfolio copy and project list conventions
+globs: src/data/**
+alwaysApply: false
+---
+
+# Content data
+
+- `projects.ts` exports `profile`, `featured`, `recent`, `usable`, `archive`
+- `employment.ts` exports `employment` and `education`
+- Keep blurbs short; match existing tone (plain, specific, no marketing fluff)
+- New repos: add to the right list; do not duplicate across sections
+- URLs: GitHub `url`, optional `homepage` for demos

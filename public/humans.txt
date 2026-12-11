@@ -1,0 +1,19 @@
+/* TEAM */
+Developer: Martin Shaw
+Contact: hello@martinshaw.co
+Location: Manchester, UK
+GitHub: https://github.com/martinshaw
+From: Manchester
+
+/* SITE */
+Last update: 2026-12-11
+Language: English
+Doctype: HTML5
+Standards: HTML5, CSS3
+Software: Astro, Bun, Three.js, cannon-es
+Fonts: Perfectly Nineties, Source Sans Pro
+Hosting: GitHub Pages
+Source: https://github.com/martinshaw/martinshaw.github.io
+
+/* NOTE */
+Thank you for taking a look at my portfolio.

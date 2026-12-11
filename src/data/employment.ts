@@ -58,7 +58,7 @@ export const employment: Role[] = [
     title: 'Web developer',
     period: 'Alongside study',
     summary:
-      'Built web projects for local businesses while at college and university, including commissioned sites and a private file-sharing platform for the Rochdale Pioneers Trust.',
+      'Built web projects for local businesses while at college and university, including commissioned sites and a private file-sharing platform for a local organisation.',
   },
 ];
 

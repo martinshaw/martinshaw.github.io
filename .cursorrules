@@ -1,0 +1,7 @@
+# Legacy Cursor rules entrypoint.
+# Prefer `.cursor/rules/*.mdc` (project.mdc always applies).
+# Keep this file short so dual-loading does not burn tokens.
+
+Astro 7 + Bun portfolio. Content in src/data/. Components in src/components/.
+Ignore node_modules, dist, lockfiles, fonts, binaries. Targeted reads only.
+Dev: astro dev --background. Commit/release only when asked.

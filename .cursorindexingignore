@@ -1,0 +1,35 @@
+# Keep out of semantic index / codebase search. Still @-mentionable unless
+# also listed in .cursorignore.
+
+# Generated / vendor
+node_modules/
+dist/
+.astro/
+
+# Lockfiles (huge, low signal)
+bun.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Binary and static assets (edit by path, don't embed)
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.gif
+**/*.webp
+**/*.ico
+**/*.pdf
+**/*.woff
+**/*.woff2
+**/*.ttf
+**/*.otf
+
+public/fonts/
+public/textures/
+
+# Local tooling / OS
+.DS_Store
+.idea/
+.vscode/
+*.log
