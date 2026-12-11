@@ -1,0 +1,13 @@
+---
+description: Astro component and CSS patterns used on this site
+globs: src/**/*.{astro,css}
+alwaysApply: false
+---
+
+# Astro + CSS
+
+- Colocate `<style>` in `.astro` files; shared tokens live in `global.css`
+- No UI framework / Tailwind — keep custom CSS
+- Preserve design tokens (`--ink`, `--line`, `--font-display`, etc.)
+- Prefer scoped component styles; site-wide canvas/physics styles may be global when JS needs them
+- Motion: subtle, intentional (`rise` / `reveal`); do not add noisy animation libraries

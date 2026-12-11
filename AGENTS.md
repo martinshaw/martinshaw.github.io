@@ -1,22 +1,31 @@
-## Development
+# Agent notes
 
-When starting the dev server, use background mode:
+Small Astro + Bun personal site. Full map: `.cursor/rules/project.mdc`.
 
+## Commands
+
+```bash
+bun install
+bun run dev          # or: astro dev --background
+bun run build
+bun run preview
 ```
-astro dev --background
-```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+Background server: `astro dev stop` | `status` | `logs`.
 
-## Documentation
+## Edit map
 
-Full documentation: https://docs.astro.build
+| Change | File |
+| --- | --- |
+| Bio / projects | `src/data/projects.ts` (+ sync `public/index.md` + `public/llms.txt` featured/recent) |
+| Jobs / education | `src/data/employment.ts` (+ sync `public/index.md` if copy changes) |
+| Meta / icons links | `src/layouts/BaseLayout.astro` |
+| Page composition | `src/pages/index.astro` |
+| Discovery files | `public/llms.txt`, `robots.txt`, `humans.txt`, `sitemap.xml` |
+| Deploy | `.github/workflows/deploy.yml` |
 
-Consult these guides before working on related tasks:
+## Do not
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- Index or paste `node_modules/`, `dist/`, lockfiles, fonts, PDFs, textures
+- Pull Astro docs for patterns already present in `src/`
+- Expand scope, add frameworks, or commit unless asked

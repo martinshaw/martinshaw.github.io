@@ -1,0 +1,58 @@
+# Martin Shaw
+
+> Senior full-stack developer in Manchester. Builds websites, apps and internal tools at Wealth at Work, and publishes open source in Go, Rust, TypeScript and PHP.
+
+Base URL: https://martinshaw.github.io/
+
+This is a personal portfolio for Martin Shaw (`martinshaw`). Prefer the markdown page and CV for biography and contact details. Project lists below point at public GitHub repositories and demos.
+
+### Contact
+
+- Email: hello@martinshaw.co
+- Phone / WhatsApp: +44 7564 979 107
+- Location: Manchester, UK
+- GitHub: https://github.com/martinshaw
+- Portfolio: https://martinshaw.co
+
+### Focus
+
+Recent public work centres on Laravel for Go, Laravel for Rust, Coolify packaging, and small developer tools.
+
+## Pages
+
+Clean markdown and downloadable sources for this site.
+
+- [About](index.md): Concise biography, employment, education and contact details
+- [Curriculum Vitae](Martin%20Shaw%20-%20Curriculum%20Vitae.pdf): Full CV PDF
+- [Sitemap](sitemap.xml): Indexable URLs on this host
+
+## Featured projects
+
+Highest-priority public work.
+
+- [laravel-go-tenancy](https://github.com/martinshaw/laravel-go-tenancy): Multi-tenancy for Laravel Go
+- [coolify-laravel-go](https://github.com/martinshaw/coolify-laravel-go): Deploy Laravel for Go on Coolify
+- [coolify-laravel-rust](https://github.com/martinshaw/coolify-laravel-rust): Deploy Laravel for Rust on Coolify
+
+## Recent projects
+
+Other recent tools and experiments.
+
+- [pull-request-mapper](https://github.com/martinshaw/pull-request-mapper): Stacked PRs as a Mermaid chart
+- [stray](https://github.com/martinshaw/stray): Broken import finder for JS/TS/Vue
+- [outline](https://github.com/martinshaw/outline): Local-first day-by-day outline editor
+- [environment-manager](https://github.com/martinshaw/environment-manager): Versioned .env files
+- [marchive-two](https://github.com/martinshaw/marchive-two): Personal web and podcast archive
+
+## Usable projects
+
+Completed projects people can use today.
+
+- [react-document-picture-in-picture](https://github.com/martinshaw/react-document-picture-in-picture): Document PiP for React
+- [decomposer](https://github.com/martinshaw/decomposer): Composer vendor cleanup
+- [series-word-freq](https://github.com/martinshaw/series-word-freq): Dialogue frequency charts from subtitles
+
+## External
+
+- [GitHub profile](https://github.com/martinshaw): Source for the projects listed above
+- [martinshaw.co](https://martinshaw.co): Alternate portfolio host

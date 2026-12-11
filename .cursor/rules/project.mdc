@@ -1,0 +1,27 @@
+---
+description: Lean map of this Astro portfolio — keep agent context small
+alwaysApply: true
+---
+
+# martinshaw.github.io
+
+Tiny Astro 7 static site (Bun, custom CSS, GitHub Pages). Prefer reading specific files over broad searches.
+
+## Where things live
+
+- Content: `src/data/projects.ts`, `src/data/employment.ts` (keep `public/index.md` + `public/llms.txt` featured/recent in sync)
+- Page shell: `src/pages/index.astro` → components in `src/components/`
+- Layout / meta: `src/layouts/BaseLayout.astro`
+- Styles: `src/styles/global.css`, `src/styles/fonts.css`
+- Physics easter egg: `src/components/PhysicsToys.astro`, `src/scripts/physics-toys.ts`
+- Static / discovery: `public/` (`llms.txt`, `robots.txt`, `humans.txt`, favicons, CV)
+- Deploy: `.github/workflows/deploy.yml` → GitHub Actions Pages
+
+## Cost-efficient habits
+
+- Edit existing files; do not invent new abstractions for this size of site
+- Do not open `node_modules/`, `dist/`, lockfiles, fonts, or binary assets
+- Do not fetch Astro docs unless the task needs a feature not already used here
+- Prefer `rg` / targeted reads over `@codebase`
+- Dev server: `astro dev --background` (then `astro dev stop|status|logs`)
+- Only commit / release when asked

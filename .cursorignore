@@ -1,0 +1,18 @@
+# Hard-block from AI access + indexing. Prefer .cursorindexingignore for
+# bulky but occasionally @-mentionable files.
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output (never useful as model context here)
+node_modules/
+dist/
+.astro/
+
+# Package manager noise
+bun.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
